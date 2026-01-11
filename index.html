@@ -1,0 +1,1197 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integral School - Advanced Math Test: Exponents</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Simplified PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3e9f8 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .header-container {
+            background: linear-gradient(90deg, #1a237e, #4a148c);
+            color: white;
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+            margin-bottom: 35px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            border: 6px solid #ff9800;
+            position: relative;
+            overflow: hidden;
+        }
+        .header-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+            z-index: 0;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-30px, -30px) rotate(360deg); }
+        }
+        .header-container h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 1;
+            color: #ffeb3b;
+            letter-spacing: 1px;
+        }
+        .header-container h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #ff9800;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+        }
+        .header-container h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, rgba(255,152,0,0.9), rgba(255,235,59,0.9));
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(255,152,0,0.4);
+            position: relative;
+            z-index: 1;
+            color: #1a237e;
+            font-weight: bold;
+        }
+        .contact-box {
+            background: linear-gradient(90deg, rgba(255,152,0,0.85), rgba(255,235,59,0.85));
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 25px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 3px solid white;
+        }
+        .contact-box div {
+            margin: 12px 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a237e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .contact-box img {
+            width: 24px;
+            height: 24px;
+        }
+        .timer-box {
+            background: linear-gradient(90deg, #e91e63, #ff4081);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 30px auto;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(233,30,99,0.5);
+            border: 4px solid #ffeb3b;
+            animation: pulse 2s infinite;
+            font-family: 'Courier New', monospace;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .question {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8eaf6 100%);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            border-left: 8px solid #1a237e;
+            box-shadow: 0 8px 20px rgba(26,35,126,0.1);
+            transition: transform 0.3s;
+        }
+        .question:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(26,35,126,0.15);
+        }
+        .question p {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: #1a237e;
+            line-height: 1.6;
+        }
+        .options label {
+            display: block;
+            background: #e8eaf6;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            font-size: 1.2rem;
+        }
+        .options label:hover {
+            background: #c5cae9;
+            border-color: #1a237e;
+            transform: translateX(10px);
+        }
+        .options input {
+            margin-right: 20px;
+            transform: scale(1.5);
+        }
+        .submit-btn, .download-btn {
+            background: linear-gradient(90deg, #1a237e, #4a148c);
+            color: white;
+            border: none;
+            padding: 22px 50px;
+            font-size: 1.5rem;
+            border-radius: 60px;
+            cursor: pointer;
+            display: block;
+            margin: 50px auto;
+            transition: all 0.4s;
+            box-shadow: 0 12px 25px rgba(26,35,126,0.5);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .submit-btn:hover, .download-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 18px 35px rgba(26,35,126,0.7);
+            background: linear-gradient(90deg, #4a148c, #1a237e);
+        }
+        .download-btn {
+            background: linear-gradient(90deg, #e91e63, #ff4081);
+            margin: 30px auto;
+            box-shadow: 0 12px 25px rgba(233,30,99,0.5);
+        }
+        .download-btn:hover {
+            background: linear-gradient(90deg, #ff4081, #e91e63);
+            box-shadow: 0 18px 35px rgba(233,30,99,0.7);
+        }
+        .user-info {
+            display: none;
+            background: linear-gradient(135deg, #ffffff, #f5f5f5);
+            padding: 40px;
+            border-radius: 25px;
+            margin-top: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border: 4px solid #1a237e;
+        }
+        .user-info h2 {
+            color: #1a237e;
+            margin-bottom: 35px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .user-info input {
+            width: 85%;
+            max-width: 500px;
+            padding: 20px;
+            margin: 20px auto;
+            border: 3px solid #c5cae9;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            display: block;
+            transition: all 0.3s;
+        }
+        .user-info input:focus {
+            outline: none;
+            border-color: #1a237e;
+            box-shadow: 0 0 0 3px rgba(26,35,126,0.2);
+        }
+        .score-card {
+            display: none;
+            background: linear-gradient(135deg, #1a237e, #4a148c);
+            color: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            border: 6px solid #ff9800;
+        }
+        .score-card h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: #ffeb3b;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+        .score-card .score {
+            font-size: 5rem;
+            font-weight: bold;
+            margin: 30px 0;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+        .score-card .percentage {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #ff9800;
+            font-weight: bold;
+        }
+        .feedback {
+            font-size: 1.4rem;
+            margin-top: 35px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            line-height: 1.8;
+            border: 2px solid rgba(255,152,0,0.5);
+        }
+        .incorrect-list {
+            background: #fff5f5;
+            padding: 35px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 900px;
+            border-left: 10px solid #e91e63;
+            display: none;
+            box-shadow: 0 15px 30px rgba(233,30,99,0.1);
+        }
+        .incorrect-list h3 {
+            color: #e91e63;
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+        .whatsapp-btn {
+            background: linear-gradient(90deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 22px 45px;
+            font-size: 1.4rem;
+            border-radius: 60px;
+            cursor: pointer;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.5);
+            transition: all 0.4s;
+            font-weight: bold;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(37, 211, 102, 0.7);
+            background: linear-gradient(90deg, #128C7E, #25D366);
+        }
+        .whatsapp-btn img {
+            width: 35px;
+            height: 35px;
+        }
+        .answer-key {
+            display: none;
+            background: linear-gradient(135deg, #e8eaf6, #c5cae9);
+            padding: 35px;
+            border-radius: 20px;
+            margin-top: 40px;
+            border: 4px dashed #1a237e;
+            box-shadow: 0 15px 30px rgba(26,35,126,0.1);
+        }
+        .answer-key h3 {
+            color: #1a237e;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .key-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .key-table td, .key-table th {
+            border: 2px solid #c5cae9;
+            padding: 18px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        .key-table th {
+            background: #1a237e;
+            color: white;
+            font-size: 1.3rem;
+        }
+        .key-table tr:nth-child(even) {
+            background: #f5f5ff;
+        }
+        .section-title {
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 40px 0 25px 0;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(255,152,0,0.4);
+            border: 3px solid #ffeb3b;
+        }
+        
+        @media (max-width: 768px) {
+            .header-container h1 { font-size: 2.2rem; }
+            .header-container h2 { font-size: 1.8rem; }
+            .header-container h3 { font-size: 1.4rem; }
+            .question { padding: 20px; }
+            .form-container { padding: 20px; }
+            .timer-box { width: 250px; font-size: 2rem; padding: 20px; }
+            .score-card .score { font-size: 4rem; }
+            .contact-box div { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <h1>INTEGRAL SCHOOL PAHLAM</h1>
+        <h2>Simri Bakhtiyarpur Saharsa</h2>
+        <h3>ADVANCED MATH TEST - EXPONENTS</h3>
+        <h3>Chapter: Exponents (Advance Level Questions)</h3>
+        <h3>Teacher: MD SERAJ AHMAD</h3>
+        <div class="contact-box">
+            <div>
+                <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email">
+                <span>Email: seraj52.sab@gmail.com</span>
+            </div>
+            <div>
+                <img src="https://cdn-icons-png.flaticon.com/512/0/191.png" alt="Phone">
+                <span>Mobile: 9576739852</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="timer-box" id="timer">
+        01:00:00
+    </div>
+
+    <form id="examForm" class="form-container">
+        <div class="section-title">MATHEMATICAL REASONING</div>
+        
+        <!-- Question 1 -->
+        <div class="question">
+            <p>1. The value of \(\frac{2^{2001} + 2^{1999}}{2^{2000} - 2^{1998}}\) is:</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> (a) 2</label>
+                <label><input type="radio" name="q1" value="b"> (b) 10/3</label>
+                <label><input type="radio" name="q1" value="c"> (c) \(2^{1000} + 1\)</label>
+                <label><input type="radio" name="q1" value="d"> (d) 10</label>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question">
+            <p>2. When simplified, \((x^{-1} + y^{-1})^{-1}\) is equal to:</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> (a) \(x + y\)</label>
+                <label><input type="radio" name="q2" value="b"> (b) \(\frac{xy}{x + y}\)</label>
+                <label><input type="radio" name="q2" value="c"> (c) \(xy\)</label>
+                <label><input type="radio" name="q2" value="d"> (d) \(\frac{1}{xy}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question">
+            <p>3. The value of \(x + x(x^{x})\) at \(x = 2\) is:</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> (a) 10</label>
+                <label><input type="radio" name="q3" value="b"> (b) 16</label>
+                <label><input type="radio" name="q3" value="c"> (c) 18</label>
+                <label><input type="radio" name="q3" value="d"> (d) 36</label>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question">
+            <p>4. Simplify:
+               \[
+               \left(\frac{x^a}{x^b}\right)^{(a^2 + b^2 + ab)} \times \left(\frac{x^b}{x^c}\right)^{(b^2 + c^2 + bc)} \times \left(\frac{x^c}{x^a}\right)^{(c^2 + a^2 + ca)}
+               \]
+            </p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> (a) 1</label>
+                <label><input type="radio" name="q4" value="b"> (b) \((a + b + c)^3\)</label>
+                <label><input type="radio" name="q4" value="c"> (c) \(a^2 + b^2 + c^2\)</label>
+                <label><input type="radio" name="q4" value="d"> (d) 0</label>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question">
+            <p>5. If \((6x)^6 = 6^{2^3}\), then find the value of \(x\):</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> (a) 1</label>
+                <label><input type="radio" name="q5" value="b"> (b) \(\sqrt{6}\)</label>
+                <label><input type="radio" name="q5" value="c"> (c) \(\sqrt[3]{6}\)</label>
+                <label><input type="radio" name="q5" value="d"> (d) \(\sqrt[6]{6}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question">
+            <p>6. Find the value of \((0.000064)^{\frac{5}{6}} \div (0.00032)^{\frac{6}{5}}\):</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> (a) 0.2</label>
+                <label><input type="radio" name="q6" value="b"> (b) 0.4</label>
+                <label><input type="radio" name="q6" value="c"> (c) 5</label>
+                <label><input type="radio" name="q6" value="d"> (d) 2.5</label>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question">
+            <p>7. If \(x = \left(\frac{3}{2}\right)^2 \times \left(\frac{2}{3}\right)^{-4}\), find the value of \(x^2\):</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> (a) \(\left(\frac{4}{3}\right)^{12}\)</label>
+                <label><input type="radio" name="q7" value="b"> (b) \(\left(\frac{2}{3}\right)^{12}\)</label>
+                <label><input type="radio" name="q7" value="c"> (c) \(\left(\frac{3}{2}\right)^{12}\)</label>
+                <label><input type="radio" name="q7" value="d"> (d) \(\left(\frac{3}{4}\right)^{12}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question">
+            <p>8. If \(a^x = b^y = c^z\) and \(b^2 = ac\), then \(y\) equals:</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> (a) \(\frac{2xz}{x + z}\)</label>
+                <label><input type="radio" name="q8" value="b"> (b) \(\frac{xz}{2(x - z)}\)</label>
+                <label><input type="radio" name="q8" value="c"> (c) \(\frac{xz}{2(z - x)}\)</label>
+                <label><input type="radio" name="q8" value="d"> (d) \(\frac{2xz}{(x - z)}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question">
+            <p>9. If \(\frac{10}{3} \times 3^x - 3^{x-1} = 81\), then the value of \(x\) is:</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> (a) 2</label>
+                <label><input type="radio" name="q9" value="b"> (b) 1</label>
+                <label><input type="radio" name="q9" value="c"> (c) 3</label>
+                <label><input type="radio" name="q9" value="d"> (d) 0</label>
+            </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question">
+            <p>10. Which of the following values are equal?
+               (P) \(1^4\)
+               (Q) \(4^0\)
+               (R) \(0^4\)
+               (S) \(4^1\)
+            </p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> (a) P and Q</label>
+                <label><input type="radio" name="q10" value="b"> (b) Q and R</label>
+                <label><input type="radio" name="q10" value="c"> (c) P and R</label>
+                <label><input type="radio" name="q10" value="d"> (d) P and S</label>
+            </div>
+        </div>
+
+        <!-- Question 11 -->
+        <div class="question">
+            <p>11. The value of \((7^{-1} - 8^{-1})^{-1} - (3^{-1} - 4^{-1})^{-1}\) is:</p>
+            <div class="options">
+                <label><input type="radio" name="q11" value="a"> (a) 56</label>
+                <label><input type="radio" name="q11" value="b"> (b) 12</label>
+                <label><input type="radio" name="q11" value="c"> (c) 68</label>
+                <label><input type="radio" name="q11" value="d"> (d) 44</label>
+            </div>
+        </div>
+
+        <!-- Question 12 -->
+        <div class="question">
+            <p>12. When \(5 \times 10^{-3} - 2000 \times 10^{-6}\) is expressed in standard form, we will get:</p>
+            <div class="options">
+                <label><input type="radio" name="q12" value="a"> (a) \(3 \times 10^{-2}\)</label>
+                <label><input type="radio" name="q12" value="b"> (b) \(3 \times 10^{-3}\)</label>
+                <label><input type="radio" name="q12" value="c"> (c) \(3 \times 10^{3}\)</label>
+                <label><input type="radio" name="q12" value="d"> (d) \(3 \times 10^{2}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 13 -->
+        <div class="question">
+            <p>13. If \(3^{(x - y)} = 27\) and \(3^{(x + y)} = 243\), then \(x\) is equal to:</p>
+            <div class="options">
+                <label><input type="radio" name="q13" value="a"> (a) 0</label>
+                <label><input type="radio" name="q13" value="b"> (b) 2</label>
+                <label><input type="radio" name="q13" value="c"> (c) 4</label>
+                <label><input type="radio" name="q13" value="d"> (d) 6</label>
+            </div>
+        </div>
+
+        <!-- Question 14 -->
+        <div class="question">
+            <p>14. Number of prime factors in \((216)^{\frac{3}{5}} \times (2500)^{\frac{2}{5}} \times (300)^{\frac{1}{5}}\) is:</p>
+            <div class="options">
+                <label><input type="radio" name="q14" value="a"> (a) 6</label>
+                <label><input type="radio" name="q14" value="b"> (b) 9</label>
+                <label><input type="radio" name="q14" value="c"> (c) 8</label>
+                <label><input type="radio" name="q14" value="d"> (d) None of these</label>
+            </div>
+        </div>
+
+        <!-- Question 15 -->
+        <div class="question">
+            <p>15. Find \(x\), if \(\left(\frac{5}{11}\right)^{-3} \times \left(\frac{5}{11}\right)^{5} = \left(\frac{5}{11}\right)^{x}\):</p>
+            <div class="options">
+                <label><input type="radio" name="q15" value="a"> (a) 3</label>
+                <label><input type="radio" name="q15" value="b"> (b) 4</label>
+                <label><input type="radio" name="q15" value="c"> (c) 8</label>
+                <label><input type="radio" name="q15" value="d"> (d) 2</label>
+            </div>
+        </div>
+
+        <div class="section-title">EVERYDAY MATHEMATICS</div>
+
+        <!-- Question 16 -->
+        <div class="question">
+            <p>16. The size of a red blood cell is \(0.000007\,\mathrm{m}\) and the size of a plant cell is \(0.00001275\,\mathrm{m}\). Find the ratio of the size of red blood cell to that of plant cell:</p>
+            <div class="options">
+                <label><input type="radio" name="q16" value="a"> (a) 13:56</label>
+                <label><input type="radio" name="q16" value="b"> (b) 28:51</label>
+                <label><input type="radio" name="q16" value="c"> (c) 31:39</label>
+                <label><input type="radio" name="q16" value="d"> (d) 22:31</label>
+            </div>
+        </div>
+
+        <!-- Question 17 -->
+        <div class="question">
+            <p>17. Pluto is 5913000000 km away from the Sun. Express this distance in standard form:</p>
+            <div class="options">
+                <label><input type="radio" name="q17" value="a"> (a) \(5.913 \times 10^{-11}\)</label>
+                <label><input type="radio" name="q17" value="b"> (b) \(5.913 \times 10^{-9}\)</label>
+                <label><input type="radio" name="q17" value="c"> (c) \(5.913 \times 10^{6}\)</label>
+                <label><input type="radio" name="q17" value="d"> (d) \(5.913 \times 10^{9}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 18 -->
+        <div class="question">
+            <p>18. The cell of bacteria doubles itself after every 1 hour. How many cells will there be after 8 hours?</p>
+            <div class="options">
+                <label><input type="radio" name="q18" value="a"> (a) 200 times of the original</label>
+                <label><input type="radio" name="q18" value="b"> (b) \(2^{10}\) times of the original</label>
+                <label><input type="radio" name="q18" value="c"> (c) \(2^{8}\) times of the original</label>
+                <label><input type="radio" name="q18" value="d"> (d) \(2^{6}\) times of the original</label>
+            </div>
+        </div>
+
+        <!-- Question 19 -->
+        <div class="question">
+            <p>19. At the end of the 20th century, the world's population was approximately \(6.125 \times 10^{9}\). Express this population in usual form:</p>
+            <div class="options">
+                <label><input type="radio" name="q19" value="a"> (a) \(6.125 \times 10^{10}\)</label>
+                <label><input type="radio" name="q19" value="b"> (b) 6125000000</label>
+                <label><input type="radio" name="q19" value="c"> (c) \(6125 \times 10^{5}\)</label>
+                <label><input type="radio" name="q19" value="d"> (d) 612500000</label>
+            </div>
+        </div>
+
+        <!-- Question 20 -->
+        <div class="question">
+            <p>20. Weight of moon is \((7.346 \times 10^{22})\,\mathrm{kg}\) and weight of Earth is \(5.9724 \times 10^{24}\,\mathrm{kg}\). What is the total weight of both in standard form?</p>
+            <div class="options">
+                <label><input type="radio" name="q20" value="a"> (a) \(6.04 \times 10^{24}\,\mathrm{kg}\)</label>
+                <label><input type="radio" name="q20" value="b"> (b) \(7.08 \times 10^{22}\,\mathrm{kg}\)</label>
+                <label><input type="radio" name="q20" value="c"> (c) \(5.98 \times 10^{24}\,\mathrm{kg}\)</label>
+                <label><input type="radio" name="q20" value="d"> (d) \(6.44 \times 10^{24}\,\mathrm{kg}\)</label>
+            </div>
+        </div>
+
+        <div class="section-title">ACHIEVERS SECTION (HOTS)</div>
+
+        <!-- Question 21 -->
+        <div class="question">
+            <p>21. Simplify:
+               \[
+               \frac{\left[\frac{2}{3}\right]^3 \times \left[\frac{2}{3}\right]^{-2} \times \left[\left(\frac{1}{2}\right)^2\right]^{-2} \times \frac{1}{24}}{\left(\frac{2}{3}\right)^{-5} \times \left(\frac{3}{2}\right)^{-12}}
+               \]
+            </p>
+            <div class="options">
+                <label><input type="radio" name="q21" value="a"> (a) \(\left(\frac{2}{3}\right)^{-4}\)</label>
+                <label><input type="radio" name="q21" value="b"> (b) \(\frac{32}{3}\)</label>
+                <label><input type="radio" name="q21" value="c"> (c) \(\frac{243}{16}\)</label>
+                <label><input type="radio" name="q21" value="d"> (d) \(\frac{243}{32}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 22 -->
+        <div class="question">
+            <p>22. Solve for \(y\), if:
+               \[
+               \frac{\left(\frac{1}{9}\right)^{2y-1} (0.0081)^{1/3}}{\sqrt{243}} = \left(\frac{1}{3}\right)^{2y-5} \sqrt[3]{\frac{27^{y-1}}{10000}}
+               \]
+            </p>
+            <div class="options">
+                <label><input type="radio" name="q22" value="a"> (a) \(\frac{1}{2}\)</label>
+                <label><input type="radio" name="q22" value="b"> (b) \(-\frac{19}{18}\)</label>
+                <label><input type="radio" name="q22" value="c"> (c) \(\frac{3}{10}\)</label>
+                <label><input type="radio" name="q22" value="d"> (d) \(\frac{12}{17}\)</label>
+            </div>
+        </div>
+
+        <!-- Question 23 -->
+        <div class="question">
+            <p>23. Fill in the blanks:<br>
+               (i) If \(m^2 = 27^{2/3} \times 16^{-3/2}\), then \(m = \underline{\hspace{1cm}}\)<br>
+               (ii) If \(ab = 1\), then \(\frac{1}{1 + a^{-1}} + \frac{1}{1 + b^{-1}} = \underline{\hspace{1cm}}\)<br>
+               (iii) If \(x = (8^{2/3} \cdot 32^{-2/5})\), then \(x^{-5} = \underline{\hspace{1cm}}\)
+            </p>
+            <div class="options">
+                <label><input type="radio" name="q23" value="a"> (a) P=5/4, Q=0, R=10/7</label>
+                <label><input type="radio" name="q23" value="b"> (b) P=1, Q=1, R=5/16</label>
+                <label><input type="radio" name="q23" value="c"> (c) P=3/8, Q=1, R=1</label>
+                <label><input type="radio" name="q23" value="d"> (d) P=7/8, Q=0, R=7/8</label>
+            </div>
+        </div>
+
+        <!-- Question 24 -->
+        <div class="question">
+            <p>24. Match the following:<br>
+               (P) \(\left(6^{-1} + \left(\frac{3}{2}\right)^{-1}\right)^{-1}\)<br>
+               (Q) \(\left\{\left(\frac{4}{3}\right)^{-1} \left(\frac{1}{4}\right)^{-1}\right\}^{-1}\)<br>
+               (R) \(\left[\left(\frac{1}{3}\right)^{-3} - \left(\frac{1}{2}\right)^{-3}\right] + \left(\frac{1}{4}\right)^{-3}\)<br>
+               (S) \((3^{-1} \times 4^{-1}) \times \left(\frac{2}{3}\right)^{-3}\)
+            </p>
+            <div class="options">
+                <label><input type="radio" name="q24" value="a"> (a) (P) → (iii); (Q) → (i); (R) → (iv); (S) → (ii)</label>
+                <label><input type="radio" name="q24" value="b"> (b) (P) → (iv); (Q) → (i); (R) → (ii); (S) → (iii)</label>
+                <label><input type="radio" name="q24" value="c"> (c) (P) → (ii); (Q) → (iii); (R) → (iv); (S) → (i)</label>
+                <label><input type="radio" name="q24" value="d"> (d) (P) → (iii); (Q) → (i); (R) → (ii); (S) → (iv)</label>
+            </div>
+        </div>
+
+        <!-- Question 25 -->
+        <div class="question">
+            <p>25. If \(a = (2^{-2} - 2^{-3})\), \(b = (2^{-3} - 2^{-4})\), and \(c = (2^{-4} - 2^{-2})\), then find:<br>
+               (i) \(a^3 + b^3 + c^3\)<br>
+               (ii) 10 abc
+            </p>
+            <div class="options">
+                <label><input type="radio" name="q25" value="a"> (a) (i)=9/2048, (ii)=7/2048</label>
+                <label><input type="radio" name="q25" value="b"> (b) (i)=3/1024, (ii)=5/2048</label>
+                <label><input type="radio" name="q25" value="c"> (c) (i)=-3/1024, (ii)=-10/2048</label>
+                <label><input type="radio" name="q25" value="d"> (d) (i)=-9/2048, (ii)=-15/1024</label>
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="submitTest()">Submit Test</button>
+    </form>
+
+    <div id="userInfo" class="user-info">
+        <h2>Enter Your Details</h2>
+        <input type="text" id="studentName" placeholder="Enter Your Full Name" required>
+        <input type="tel" id="studentMobile" placeholder="Enter Your Mobile Number" pattern="[0-9]{10}" required>
+        <input type="text" id="studentRoll" placeholder="Enter Your Roll Number" required>
+        <button type="button" class="submit-btn" onclick="showScore()">Submit Details & View Score</button>
+    </div>
+
+    <div id="scoreCard" class="score-card">
+        <h2>Test Result</h2>
+        <div id="scoreDisplay" class="score">0/25</div>
+        <div id="percentageDisplay" class="percentage">0%</div>
+        <div id="feedback" class="feedback"></div>
+        <button class="whatsapp-btn" onclick="shareOnWhatsApp()">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+            Share Score on WhatsApp
+        </button>
+        <button class="download-btn" onclick="generatePDF()">
+            📥 Download PDF Report
+        </button>
+    </div>
+
+    <div id="incorrectList" class="incorrect-list">
+        <h3>Incorrect & Unattempted Questions List</h3>
+        <div id="incorrectQuestions"></div>
+    </div>
+
+    <div id="answerKey" class="answer-key">
+        <h3>Answer Key</h3>
+        <table class="key-table">
+            <tr><th>Q</th><th>Ans</th><th>Q</th><th>Ans</th><th>Q</th><th>Ans</th><th>Q</th><th>Ans</th><th>Q</th><th>Ans</th></tr>
+            <tr><td>1</td><td>b</td><td>6</td><td>c</td><td>11</td><td>d</td><td>16</td><td>b</td><td>21</td><td>d</td></tr>
+            <tr><td>2</td><td>b</td><td>7</td><td>b</td><td>12</td><td>b</td><td>17</td><td>d</td><td>22</td><td>b</td></tr>
+            <tr><td>3</td><td>a</td><td>8</td><td>a</td><td>13</td><td>c</td><td>18</td><td>c</td><td>23</td><td>c</td></tr>
+            <tr><td>4</td><td>a</td><td>9</td><td>c</td><td>14</td><td>d</td><td>19</td><td>b</td><td>24</td><td>a</td></tr>
+            <tr><td>5</td><td>c</td><td>10</td><td>a</td><td>15</td><td>d</td><td>20</td><td>a</td><td>25</td><td>d</td></tr>
+        </table>
+    </div>
+
+    <script>
+        // Timer - 1 hour (3600 seconds)
+        let timeLeft = 3600;
+        const timerElement = document.getElementById('timer');
+        let studentData = {};
+        
+        function updateTimer() {
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
+            const seconds = timeLeft % 60;
+            timerElement.textContent = `${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitTest();
+            } else {
+                timeLeft--;
+            }
+        }
+        const timerInterval = setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Answer Key
+        const answerKey = {
+            q1: 'b', q2: 'b', q3: 'a', q4: 'a', q5: 'c',
+            q6: 'c', q7: 'b', q8: 'a', q9: 'c', q10: 'a',
+            q11: 'd', q12: 'b', q13: 'c', q14: 'd', q15: 'd',
+            q16: 'b', q17: 'd', q18: 'c', q19: 'b', q20: 'a',
+            q21: 'd', q22: 'b', q23: 'c', q24: 'a', q25: 'd'
+        };
+
+        // Question options text
+        const optionTexts = {
+            q1: {a: "2", b: "10/3", c: "2^{1000} + 1", d: "10"},
+            q2: {a: "x + y", b: "xy/(x + y)", c: "xy", d: "1/(xy)"},
+            q3: {a: "10", b: "16", c: "18", d: "36"},
+            q4: {a: "1", b: "(a + b + c)³", c: "a² + b² + c²", d: "0"},
+            q5: {a: "1", b: "√6", c: "∛6", d: "∜6"},
+            q6: {a: "0.2", b: "0.4", c: "5", d: "2.5"},
+            q7: {a: "(4/3)¹²", b: "(2/3)¹²", c: "(3/2)¹²", d: "(3/4)¹²"},
+            q8: {a: "2xz/(x+z)", b: "xz/[2(x-z)]", c: "xz/[2(z-x)]", d: "2xz/(x-z)"},
+            q9: {a: "2", b: "1", c: "3", d: "0"},
+            q10: {a: "P and Q", b: "Q and R", c: "P and R", d: "P and S"},
+            q11: {a: "56", b: "12", c: "68", d: "44"},
+            q12: {a: "3 × 10⁻²", b: "3 × 10⁻³", c: "3 × 10³", d: "3 × 10²"},
+            q13: {a: "0", b: "2", c: "4", d: "6"},
+            q14: {a: "6", b: "9", c: "8", d: "None of these"},
+            q15: {a: "3", b: "4", c: "8", d: "2"},
+            q16: {a: "13:56", b: "28:51", c: "31:39", d: "22:31"},
+            q17: {a: "5.913 × 10⁻¹¹", b: "5.913 × 10⁻⁹", c: "5.913 × 10⁶", d: "5.913 × 10⁹"},
+            q18: {a: "200 times", b: "2¹⁰ times", c: "2⁸ times", d: "2⁶ times"},
+            q19: {a: "6.125 × 10¹⁰", b: "6125000000", c: "6125 × 10⁵", d: "612500000"},
+            q20: {a: "6.04 × 10²⁴ kg", b: "7.08 × 10²² kg", c: "5.98 × 10²⁴ kg", d: "6.44 × 10²⁴ kg"},
+            q21: {a: "(2/3)⁻⁴", b: "32/3", c: "243/16", d: "243/32"},
+            q22: {a: "1/2", b: "-19/18", c: "3/10", d: "12/17"},
+            q23: {a: "P=5/4, Q=0, R=10/7", b: "P=1, Q=1, R=5/16", c: "P=3/8, Q=1, R=1", d: "P=7/8, Q=0, R=7/8"},
+            q24: {a: "(P)→(iii); (Q)→(i); (R)→(iv); (S)→(ii)", b: "(P)→(iv); (Q)→(i); (R)→(ii); (S)→(iii)", c: "(P)→(ii); (Q)→(iii); (R)→(iv); (S)→(i)", d: "(P)→(iii); (Q)→(i); (R)→(ii); (S)→(iv)"},
+            q25: {a: "(i)=9/2048, (ii)=7/2048", b: "(i)=3/1024, (ii)=5/2048", c: "(i)=-3/1024, (ii)=-10/2048", d: "(i)=-9/2048, (ii)=-15/1024"}
+        };
+
+        function submitTest() {
+            document.getElementById('examForm').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'block';
+            clearInterval(timerInterval);
+        }
+
+        function showScore() {
+            const name = document.getElementById('studentName').value.trim();
+            const mobile = document.getElementById('studentMobile').value.trim();
+            const roll = document.getElementById('studentRoll').value.trim();
+            
+            if (!name) {
+                alert('Please enter your full name.');
+                return;
+            }
+            if (!mobile || mobile.length !== 10 || !/^\d+$/.test(mobile)) {
+                alert('Please enter a valid 10-digit mobile number.');
+                return;
+            }
+            if (!roll) {
+                alert('Please enter your roll number.');
+                return;
+            }
+
+            studentData = { name, mobile, roll };
+            document.getElementById('userInfo').style.display = 'none';
+            
+            let score = 0;
+            let incorrect = [];
+            let unattempted = [];
+            let questionsData = {};
+            
+            for (let i = 1; i <= 25; i++) {
+                const q = `q${i}`;
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                
+                // Get question text
+                const questionElement = document.querySelector(`[name="${q}"]`).closest('.question');
+                const questionTextElement = questionElement.querySelector('p');
+                let questionText = '';
+                if (questionTextElement) {
+                    questionText = questionTextElement.textContent.replace(`${i}. `, '');
+                }
+                
+                questionsData[q] = {
+                    selected: selected ? selected.value : null,
+                    correct: answerKey[q],
+                    questionText: questionText
+                };
+                
+                if (selected) {
+                    if (selected.value === answerKey[q]) {
+                        score++;
+                    } else {
+                        incorrect.push(i);
+                    }
+                } else {
+                    unattempted.push(i);
+                }
+            }
+            
+            const percentage = ((score / 25) * 100).toFixed(1);
+            
+            document.getElementById('scoreDisplay').textContent = `${score}/25`;
+            document.getElementById('percentageDisplay').textContent = `${percentage}%`;
+            
+            let feedback = `Dear ${name}, `;
+            if (percentage >= 90) feedback += "Outstanding! You have mastered exponents and advanced mathematics concepts.";
+            else if (percentage >= 75) feedback += "Excellent performance! Strong conceptual understanding of exponents.";
+            else if (percentage >= 60) feedback += "Good work. Review the challenging exponent problems.";
+            else feedback += "Keep practicing. Focus on exponent rules and problem-solving techniques.";
+            feedback += " Teacher Md Seraj Ahmad's feedback: These advanced exponent questions require regular practice and conceptual clarity.";
+            document.getElementById('feedback').textContent = feedback;
+            
+            let allIncorrect = [...incorrect, ...unattempted].sort((a, b) => a - b);
+            if (allIncorrect.length > 0) {
+                let incorrectHtml = `<p><strong>Total Incorrect/Unattempted: ${allIncorrect.length}</strong></p>`;
+                if (incorrect.length > 0) {
+                    incorrectHtml += `<p><strong>Incorrect Answers:</strong> ${incorrect.join(', ')}</p>`;
+                }
+                if (unattempted.length > 0) {
+                    incorrectHtml += `<p><strong>Unattempted Questions:</strong> ${unattempted.join(', ')}</p>`;
+                }
+                document.getElementById('incorrectQuestions').innerHTML = incorrectHtml;
+                document.getElementById('incorrectList').style.display = 'block';
+            }
+            
+            studentData.score = score;
+            studentData.percentage = percentage;
+            studentData.incorrect = incorrect;
+            studentData.unattempted = unattempted;
+            studentData.allIncorrect = allIncorrect;
+            studentData.feedback = feedback;
+            studentData.correctCount = score;
+            studentData.incorrectCount = allIncorrect.length;
+            studentData.questionsData = questionsData;
+            
+            document.getElementById('answerKey').style.display = 'block';
+            document.getElementById('scoreCard').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function shareOnWhatsApp() {
+            if (!studentData.name) {
+                alert('Please complete the test first.');
+                return;
+            }
+            
+            const text = `*INTEGRAL SCHOOL PAHLAM SB PUR SAHARSA*
+
+*Advanced Math Test - Exponents*
+
+*Student Name:* ${studentData.name}
+*Roll Number:* ${studentData.roll}
+*Score:* ${studentData.score}/25
+*Percentage:* ${studentData.percentage}%
+*Incorrect/Unattempted Questions:* ${studentData.allIncorrect.length > 0 ? studentData.allIncorrect.join(', ') : 'None'}
+*Teacher's Feedback:* Advanced mathematics requires regular practice and conceptual clarity.
+
+────────────────────
+*From:* Md Seraj Ahmad  
+(TGT Math Teacher  
+ISLAMIA +2 High School  
+Simri Bakhtiyarpur, Saharsa)
+
+*Email:* seraj52.sab@gmail.com  
+*Mobile:* 9576739852
+────────────────────
+For any queries, please contact directly.`;
+            
+            const phoneNumber = "919576739852";
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        function generatePDF() {
+            if (!studentData.name) {
+                alert('Please complete the test first.');
+                return;
+            }
+            
+            const downloadBtn = document.querySelector('.download-btn');
+            const originalText = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '⏳ Generating PDF...';
+            downloadBtn.disabled = true;
+            
+            try {
+                // Create PDF document
+                const doc = new jsPDF('p', 'mm', 'a4');
+                let yPos = 20;
+                const pageWidth = doc.internal.pageSize.width;
+                const pageHeight = doc.internal.pageSize.height;
+                const margin = 15;
+                
+                // Add watermark
+                doc.setTextColor(200, 200, 200);
+                doc.setFontSize(60);
+                doc.text('seraj52.sab@gmail.com', 30, 150, { angle: 45 });
+                doc.setTextColor(0, 0, 0);
+                
+                // Header
+                doc.setFillColor(26, 35, 126);
+                doc.rect(0, 0, pageWidth, 60, 'F');
+                
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(28);
+                doc.text('INTEGRAL SCHOOL PAHLAM', pageWidth/2, 20, { align: 'center' });
+                
+                doc.setFontSize(18);
+                doc.setTextColor(255, 221, 64);
+                doc.text('Simri Bakhtiyarpur Saharsa', pageWidth/2, 30, { align: 'center' });
+                
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(16);
+                doc.text('Advanced Math Test Report - Exponents', pageWidth/2, 40, { align: 'center' });
+                
+                doc.setFontSize(12);
+                doc.text(`Teacher: Md Seraj Ahmad | Email: seraj52.sab@gmail.com | Mobile: 9576739852`, pageWidth/2, 50, { align: 'center' });
+                
+                yPos = 70;
+                
+                // Student Info Box
+                doc.setFillColor(240, 240, 240);
+                doc.roundedRect(margin, yPos, pageWidth - 2*margin, 40, 3, 3, 'F');
+                
+                doc.setTextColor(0, 0, 0);
+                doc.setFontSize(12);
+                doc.text(`Student Name: ${studentData.name}`, margin + 5, yPos + 10);
+                doc.text(`Roll Number: ${studentData.roll}`, margin + 5, yPos + 18);
+                doc.text(`Mobile: ${studentData.mobile}`, pageWidth/2 + 10, yPos + 10);
+                doc.text(`Test Date: ${new Date().toLocaleDateString('en-IN')}`, pageWidth/2 + 10, yPos + 18);
+                
+                yPos += 50;
+                
+                // Score Box
+                doc.setFillColor(38, 208, 206);
+                doc.roundedRect(margin, yPos, pageWidth - 2*margin, 25, 3, 3, 'F');
+                
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(24);
+                doc.text(`Score: ${studentData.score}/25`, margin + 20, yPos + 15);
+                doc.setFontSize(18);
+                doc.text(`Percentage: ${studentData.percentage}%`, pageWidth - margin - 80, yPos + 15);
+                
+                yPos += 35;
+                
+                // Performance Summary
+                doc.setTextColor(26, 35, 126);
+                doc.setFontSize(16);
+                doc.text('Performance Summary:', margin, yPos);
+                yPos += 10;
+                
+                doc.setFontSize(10);
+                doc.setTextColor(0, 0, 0);
+                
+                // Summary boxes
+                const boxWidth = (pageWidth - 2*margin - 15) / 4;
+                const boxHeight = 25;
+                
+                // Total Questions
+                doc.setFillColor(240, 240, 240);
+                doc.roundedRect(margin, yPos, boxWidth, boxHeight, 3, 3, 'F');
+                doc.setTextColor(100, 100, 100);
+                doc.text('Total Questions', margin + boxWidth/2, yPos + 8, { align: 'center' });
+                doc.setTextColor(26, 35, 126);
+                doc.setFontSize(14);
+                doc.text('25', margin + boxWidth/2, yPos + 18, { align: 'center' });
+                
+                // Correct Answers
+                doc.setFillColor(220, 237, 200);
+                doc.roundedRect(margin + boxWidth + 5, yPos, boxWidth, boxHeight, 3, 3, 'F');
+                doc.setTextColor(100, 100, 100);
+                doc.setFontSize(10);
+                doc.text('Correct Answers', margin + boxWidth + 5 + boxWidth/2, yPos + 8, { align: 'center' });
+                doc.setTextColor(40, 167, 69);
+                doc.setFontSize(14);
+                doc.text(studentData.correctCount.toString(), margin + boxWidth + 5 + boxWidth/2, yPos + 18, { align: 'center' });
+                
+                // Incorrect/Unattempted
+                doc.setFillColor(255, 220, 220);
+                doc.roundedRect(margin + 2*boxWidth + 10, yPos, boxWidth, boxHeight, 3, 3, 'F');
+                doc.setTextColor(100, 100, 100);
+                doc.setFontSize(10);
+                doc.text('Incorrect/Unattempted', margin + 2*boxWidth + 10 + boxWidth/2, yPos + 8, { align: 'center' });
+                doc.setTextColor(220, 53, 69);
+                doc.setFontSize(14);
+                doc.text(studentData.incorrectCount.toString(), margin + 2*boxWidth + 10 + boxWidth/2, yPos + 18, { align: 'center' });
+                
+                // Percentage
+                doc.setFillColor(255, 220, 170);
+                doc.roundedRect(margin + 3*boxWidth + 15, yPos, boxWidth, boxHeight, 3, 3, 'F');
+                doc.setTextColor(100, 100, 100);
+                doc.setFontSize(10);
+                doc.text('Percentage', margin + 3*boxWidth + 15 + boxWidth/2, yPos + 8, { align: 'center' });
+                doc.setTextColor(255, 140, 0);
+                doc.setFontSize(14);
+                doc.text(studentData.percentage + '%', margin + 3*boxWidth + 15 + boxWidth/2, yPos + 18, { align: 'center' });
+                
+                yPos += 35;
+                
+                // Teacher's Feedback
+                doc.setTextColor(26, 35, 126);
+                doc.setFontSize(14);
+                doc.text("Teacher's Feedback:", margin, yPos);
+                yPos += 8;
+                
+                doc.setFontSize(11);
+                doc.setTextColor(0, 0, 0);
+                const feedbackLines = doc.splitTextToSize(studentData.feedback, pageWidth - 2*margin);
+                doc.text(feedbackLines, margin, yPos);
+                yPos += feedbackLines.length * 7 + 15;
+                
+                // Questions with Answers
+                doc.addPage();
+                yPos = 20;
+                
+                doc.setTextColor(26, 35, 126);
+                doc.setFontSize(18);
+                doc.text('Questions with Answers:', margin, yPos);
+                yPos += 10;
+                
+                doc.setFontSize(10);
+                doc.setTextColor(0, 0, 0);
+                
+                // Add questions with answers
+                for (let i = 1; i <= 25; i++) {
+                    const q = `q${i}`;
+                    const qData = studentData.questionsData[q];
+                    if (!qData) continue;
+                    
+                    // Check if we need a new page
+                    if (yPos > pageHeight - 50) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    
+                    // Question
+                    doc.setFontSize(11);
+                    doc.setTextColor(26, 35, 126);
+                    const questionText = `Q${i}. ${qData.questionText}`;
+                    const questionLines = doc.splitTextToSize(questionText, pageWidth - 2*margin);
+                    doc.text(questionLines, margin, yPos);
+                    yPos += questionLines.length * 6 + 5;
+                    
+                    // Options
+                    doc.setFontSize(10);
+                    doc.setTextColor(0, 0, 0);
+                    
+                    const options = ['a', 'b', 'c', 'd'];
+                    options.forEach(opt => {
+                        const isCorrect = opt === qData.correct;
+                        const isSelected = opt === qData.selected;
+                        const optionText = `(${opt}) ${optionTexts[q] ? optionTexts[q][opt] : 'Option ' + opt}`;
+                        
+                        // Style based on correctness
+                        if (isCorrect) {
+                            doc.setTextColor(40, 167, 69);
+                            doc.setFont(undefined, 'bold');
+                        } else if (isSelected) {
+                            doc.setTextColor(220, 53, 69);
+                            doc.setFont(undefined, 'bold');
+                        } else {
+                            doc.setTextColor(100, 100, 100);
+                            doc.setFont(undefined, 'normal');
+                        }
+                        
+                        const optionLines = doc.splitTextToSize(optionText, pageWidth - 2*margin - 10);
+                        doc.text(optionLines, margin + 5, yPos);
+                        yPos += optionLines.length * 5 + 3;
+                    });
+                    
+                    // Answer info
+                    doc.setTextColor(40, 167, 69);
+                    doc.setFont(undefined, 'bold');
+                    const answerInfo = `✓ Correct Answer: (${qData.correct})`;
+                    doc.text(answerInfo, margin, yPos);
+                    yPos += 7;
+                    
+                    if (qData.selected) {
+                        const studentAnswerColor = qData.selected === qData.correct ? '40, 167, 69' : '220, 53, 69';
+                        const studentAnswerText = qData.selected === qData.correct ? '✓ Correct' : '✗ Incorrect';
+                        doc.setTextColor(qData.selected === qData.correct ? 40 : 220, 
+                                        qData.selected === qData.correct ? 167 : 53, 
+                                        qData.selected === qData.correct ? 69 : 69);
+                        doc.text(`Your Answer: (${qData.selected}) ${studentAnswerText}`, margin, yPos);
+                    } else {
+                        doc.setTextColor(255, 140, 0);
+                        doc.text('✗ Not Attempted', margin, yPos);
+                    }
+                    
+                    yPos += 15;
+                    doc.setTextColor(0, 0, 0);
+                    doc.setFont(undefined, 'normal');
+                    
+                    // Add separator line
+                    doc.setDrawColor(200, 200, 200);
+                    doc.line(margin, yPos - 2, pageWidth - margin, yPos - 2);
+                    yPos += 5;
+                }
+                
+                // Footer on last page
+                doc.setFontSize(8);
+                doc.setTextColor(100, 100, 100);
+                doc.text('© Integral School Pahlam, Simri Bakhtiyarpur, Saharsa', pageWidth/2, pageHeight - 20, { align: 'center' });
+                doc.text('This document is protected by copyright. Copying is strictly prohibited.', pageWidth/2, pageHeight - 15, { align: 'center' });
+                doc.text(`Generated on: ${new Date().toLocaleString('en-IN')}`, pageWidth/2, pageHeight - 10, { align: 'center' });
+                
+                // Save PDF
+                const fileName = `Advanced_Math_Exponents_${studentData.name.replace(/\s+/g, '_')}_${studentData.roll}.pdf`;
+                doc.save(fileName);
+                
+            } catch (error) {
+                console.error('PDF Generation Error:', error);
+                alert('Error generating PDF. Please try again.');
+            } finally {
+                downloadBtn.innerHTML = originalText;
+                downloadBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
